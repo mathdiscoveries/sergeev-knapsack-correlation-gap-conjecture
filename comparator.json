@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+    "AdaptiveTesting.knapsack_testing",
+    "AdaptiveTesting.knapsack_testing_sharp",
+    "AdaptiveTesting.offline_knapsack",
+    "AdaptiveTesting.offline_knapsack_sharp",
+    "AdaptiveTesting.sergeev_conjecture",
+    "AdaptiveTesting.split_testing",
+    "AdaptiveTesting.splitRatio_rate",
+    "AdaptiveTesting.maxima_attained",
+    "AdaptiveTesting.testProb_eq_probability",
+    "AdaptiveTesting.explainedVariance_eq_variance"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

@@ -1,0 +1,180 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "574e141fcb4912c9416235b10646a72ff69d5961b2f63cbae03663c5fbba225f",
+    "lake-manifest.json": "4dc2096f301067c223926a871b1e520568102ad82d46fddab082e6fb18a7e40e",
+    "lakefile.toml": "a5d2089e982f6700283f90a2faf9a874a0ce381a2872e6be88b9a7a082754d24",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "5280ec9ad10e79fa4e9f19dfa50cc452395978a64120df67cdac64cecc0db83e",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "AdaptiveTesting.bestValue",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.budgetLog",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.correlationGap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.entropy",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.explainedVariance_eq_variance",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.opt",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.optLP",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.prediction",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.sharpConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.splitRatio",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.splitRatio_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.splitRatio_rate",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.splitRatios",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.split_testing",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AdaptiveTesting.split_testing",
+        "details": [
+          "Real.logb"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AdaptiveTesting.testProb",
+        "details": [
+          "ENNReal.toReal",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "AdaptiveTesting.explainedVariance_eq_variance": "∃ (n : ℕ) (p : Fin n → ℝ) (w : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 < p i ∧ p i < 1) (T : AdaptiveTesting.DTree n) (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (X : Fin n → Ω → Bool) (_ : ∀ (i : Fin n), Measurable (X i)) (_ : ProbabilityTheory.iIndepFun X P) (_ : ∀ (i : Fin n), P.real {ω : Ω | X i ω = true} = p i), True",
+      "AdaptiveTesting.knapsack_testing": "∃ (n : ℕ) (a : Fin n → ℝ) (p : Fin n → ℝ) (x : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 < a i ∧ a i ≤ 1) (_ : ∀ (i : Fin n), 0 < p i ∧ p i ≤ 1) (_ : ∀ (i : Fin n), 0 ≤ x i ∧ x i ≤ 1) (_ : ∑ i : Fin n, a i * p i * x i ≤ 1), True",
+      "AdaptiveTesting.knapsack_testing_sharp": "∃ (b : ℝ) (_ : AdaptiveTesting.sharpConst < b), True",
+      "AdaptiveTesting.maxima_attained": "True",
+      "AdaptiveTesting.offline_knapsack": "∃ (n : ℕ) (a : Fin n → ℝ) (v : Fin n → ℝ) (z : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1) (_ : ∀ (i : Fin n), 0 ≤ v i) (_ : z ∈ AdaptiveTesting.fractionalPolytope a), True",
+      "AdaptiveTesting.offline_knapsack_sharp": "∃ (b : ℝ) (_ : AdaptiveTesting.sharpConst < b), True",
+      "AdaptiveTesting.sergeev_conjecture": "∃ (n : ℕ) (a : Fin n → ℝ) (v : Fin n → ℝ) (z : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1) (_ : ∀ (i : Fin n), 0 < v i) (_ : z ∈ AdaptiveTesting.fractionalPolytope a), True",
+      "AdaptiveTesting.sharp_testing_offline_and_split_rate": "True",
+      "AdaptiveTesting.splitRatio_rate": "True",
+      "AdaptiveTesting.split_testing": "True",
+      "AdaptiveTesting.testProb_eq_probability": "∃ (n : ℕ) (p : Fin n → ℝ) (μ : PMF (AdaptiveTesting.DTree n)) (i : Fin n) (Ω : Type u) (inst : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (X : Fin n → Ω → Bool) (R : Ω → AdaptiveTesting.DTree n) (_ : ∀ (j : Fin n), Measurable (X j)) (_ : ProbabilityTheory.iIndepFun X P) (_ : ∀ (j : Fin n), P.real {ω : Ω | X j ω = true} = p j) (_ : ∀ (T : AdaptiveTesting.DTree n), MeasurableSet {ω : Ω | R ω = T}) (_ : ∀ (T : AdaptiveTesting.DTree n), P {ω : Ω | R ω = T} = μ T) (_ : ∀ (T : AdaptiveTesting.DTree n) (x : Fin n → Bool), P {ω : Ω | R ω = T ∧ ∀ (j : Fin n), X j ω = x j} = P {ω : Ω | R ω = T} * P {ω : Ω | ∀ (j : Fin n), X j ω = x j}), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "AdaptiveTesting.explainedVariance_eq_variance": "af8e61bf4918e29e472c9e738c1798dd385f3d8fc190cdd9415fd9d536bf4cda",
+      "AdaptiveTesting.knapsack_testing": "cf103b93eaee80664746034669efbcb09b9e1ab2a52015def90ce14bd2c98f77",
+      "AdaptiveTesting.knapsack_testing_sharp": "82c458892d02050bb597a20ae0354b7cbb937a7bd4bd1d9de1f2ee3084716a65",
+      "AdaptiveTesting.maxima_attained": "d62a895f1ccf006e5786a5af5ad615d0413f0e459f12e08386a83489078ad9f8",
+      "AdaptiveTesting.offline_knapsack": "4ce32f8fbee7438921ecf2904c8ff4b063c016fbb4c49eef6149411b95804229",
+      "AdaptiveTesting.offline_knapsack_sharp": "d734c6925145af78732d825182079e0827bde3b523e1a2d9e0f6133caafaae89",
+      "AdaptiveTesting.sergeev_conjecture": "2e5666cb541debd666666d18e5e025aa2e655aaf61c9622869f55e141415d978",
+      "AdaptiveTesting.sharp_testing_offline_and_split_rate": "50f2f6b09c83eaefc2e6909eb9b502aabe2e65ce84c65c3f347c8428ec338023",
+      "AdaptiveTesting.splitRatio_rate": "0597a111b5730e75ca1f65edfe287b5e985ceb468623cd730c7c4201760e1afc",
+      "AdaptiveTesting.split_testing": "27b42068f34216d6f6ddf1d7fa7a7ed816d34ac33de0f175a13842399c70da87",
+      "AdaptiveTesting.testProb_eq_probability": "a88d7f9bb5d5a02753026c33f4004af69a1c960fe9e08868354d1bd06bad05e6"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "AdaptiveDecisionTreesProveSergeevSharpKnapsack"
+}

@@ -1,0 +1,501 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "AdaptiveTesting.DTree.leaf",
+          "type": "{n : ℕ} → AdaptiveTesting.DTree n"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "i",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "one",
+              "type": "AdaptiveTesting.DTree n"
+            },
+            {
+              "binder": "explicit",
+              "name": "zero",
+              "type": "AdaptiveTesting.DTree n"
+            }
+          ],
+          "name": "AdaptiveTesting.DTree.node",
+          "type": "{n : ℕ} → Fin n → AdaptiveTesting.DTree n → AdaptiveTesting.DTree n → AdaptiveTesting.DTree n"
+        }
+      ],
+      "kind": "inductive",
+      "name": "AdaptiveTesting.DTree",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.Distinct",
+      "type": "{n : ℕ} → AdaptiveTesting.DTree n → Prop",
+      "value": "fun {n : ℕ} (T : AdaptiveTesting.DTree n) => ∀ l ∈ T.paths, l.Nodup"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.DTree.Fits.eq_1",
+          "statement": "∀ {n : ℕ} (a : Fin n → ℝ) (x : ℝ), AdaptiveTesting.DTree.Fits a AdaptiveTesting.DTree.leaf x = True"
+        },
+        {
+          "name": "AdaptiveTesting.DTree.Fits.eq_2",
+          "statement": "∀ {n : ℕ} (a : Fin n → ℝ) (x : ℝ) (i : Fin n) (one zero : AdaptiveTesting.DTree n), AdaptiveTesting.DTree.Fits a (AdaptiveTesting.DTree.node i one zero) x = (a i ≤ x ∧ AdaptiveTesting.DTree.Fits a one (x - a i) ∧ AdaptiveTesting.DTree.Fits a zero x)"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.Fits",
+      "type": "{n : ℕ} → (Fin n → ℝ) → AdaptiveTesting.DTree n → ℝ → Prop",
+      "value": "fun {n : ℕ} (a : Fin n → ℝ) (x : AdaptiveTesting.DTree n) (x_1 : ℝ) =>\n  AdaptiveTesting.DTree.brecOn (motive := fun (x : AdaptiveTesting.DTree n) => ℝ → Prop) x\n    (AdaptiveTesting.DTree.Fits._f a) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.IsKnapsackTree",
+      "type": "{n : ℕ} → (Fin n → ℝ) → AdaptiveTesting.DTree n → Prop",
+      "value": "fun {n : ℕ} (a : Fin n → ℝ) (T : AdaptiveTesting.DTree n) => T.Distinct ∧ AdaptiveTesting.DTree.Fits a T 1"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.IsSplitTree",
+      "type": "{n : ℕ} → ℕ → AdaptiveTesting.DTree n → Prop",
+      "value": "fun {n : ℕ} (S : ℕ) (T : AdaptiveTesting.DTree n) => T.splits ≤ S ∧ T.Distinct"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.DTree.paths.eq_1",
+          "statement": "∀ {n : ℕ}, AdaptiveTesting.DTree.leaf.paths = [[]]"
+        },
+        {
+          "name": "AdaptiveTesting.DTree.paths.eq_2",
+          "statement": "∀ {n : ℕ} (i : Fin n) (one zero : AdaptiveTesting.DTree n), (AdaptiveTesting.DTree.node i one zero).paths = List.map (fun (l : List (Fin n)) => i :: l) (one.paths ++ zero.paths)"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.paths",
+      "type": "{n : ℕ} → AdaptiveTesting.DTree n → List (List (Fin n))",
+      "value": "fun {n : ℕ} (x : AdaptiveTesting.DTree n) => AdaptiveTesting.DTree.brecOn x AdaptiveTesting.DTree.paths._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.DTree.route.eq_1",
+          "statement": "∀ {n : ℕ} (x : Fin n → Bool), AdaptiveTesting.DTree.leaf.route x = []"
+        },
+        {
+          "name": "AdaptiveTesting.DTree.route.eq_2",
+          "statement": "∀ {n : ℕ} (x : Fin n → Bool) (i : Fin n) (one zero : AdaptiveTesting.DTree n), (AdaptiveTesting.DTree.node i one zero).route x = x i :: if x i = true then one.route x else zero.route x"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.route",
+      "type": "{n : ℕ} → AdaptiveTesting.DTree n → (Fin n → Bool) → List Bool",
+      "value": "fun {n : ℕ} (x : AdaptiveTesting.DTree n) (x_1 : Fin n → Bool) =>\n  AdaptiveTesting.DTree.brecOn (motive := fun (x : AdaptiveTesting.DTree n) => (Fin n → Bool) → List Bool) x\n    AdaptiveTesting.DTree.route._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.DTree.splits.eq_1",
+          "statement": "∀ {n : ℕ}, AdaptiveTesting.DTree.leaf.splits = 0"
+        },
+        {
+          "name": "AdaptiveTesting.DTree.splits.eq_2",
+          "statement": "∀ {n : ℕ} (i : Fin n) (one zero : AdaptiveTesting.DTree n), (AdaptiveTesting.DTree.node i one zero).splits = one.splits + zero.splits + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.splits",
+      "type": "{n : ℕ} → AdaptiveTesting.DTree n → ℕ",
+      "value": "fun {n : ℕ} (x : AdaptiveTesting.DTree n) => AdaptiveTesting.DTree.brecOn x AdaptiveTesting.DTree.splits._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.DTree.tested.eq_1",
+          "statement": "∀ {n : ℕ} (x : Fin n → Bool), AdaptiveTesting.DTree.leaf.tested x = []"
+        },
+        {
+          "name": "AdaptiveTesting.DTree.tested.eq_2",
+          "statement": "∀ {n : ℕ} (x : Fin n → Bool) (i : Fin n) (one zero : AdaptiveTesting.DTree n), (AdaptiveTesting.DTree.node i one zero).tested x = i :: if x i = true then one.tested x else zero.tested x"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.DTree.tested",
+      "type": "{n : ℕ} → AdaptiveTesting.DTree n → (Fin n → Bool) → List (Fin n)",
+      "value": "fun {n : ℕ} (x : AdaptiveTesting.DTree n) (x_1 : Fin n → Bool) =>\n  AdaptiveTesting.DTree.brecOn (motive := fun (x : AdaptiveTesting.DTree n) => (Fin n → Bool) → List (Fin n)) x\n    AdaptiveTesting.DTree.tested._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.bestValue",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Finset (Fin n) → ℝ",
+      "value": "fun {n : ℕ} (a v : Fin n → ℝ) (R : Finset (Fin n)) =>\n  sSup ((fun (B : Finset (Fin n)) => ∑ i ∈ B, v i) '' {B : Finset (Fin n) | B ⊆ R ∧ ∑ i ∈ B, a i ≤ 1})"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.budgetLog",
+      "type": "ℕ → ℝ",
+      "value": "fun (S : ℕ) => Real.logb 2 (↑S + 1)",
+      "value_typed": "fun (S : ℕ) => Real.logb 2 ((↑S : ℝ) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.correlationGap",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (a v z : Fin n → ℝ) =>\n  if ∑ i : Fin n, v i * z i = 0 then 1 else AdaptiveTesting.expectedBest a v z / ∑ i : Fin n, v i * z i"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.entropy",
+      "type": "ℝ → ℝ",
+      "value": "fun (t : ℝ) => -(t * Real.logb 2 t) - (1 - t) * Real.logb 2 (1 - t)"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.expect",
+      "type": "{n : ℕ} → (Fin n → ℝ) → ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (p : Fin n → ℝ) (F : (Fin n → Bool) → ℝ) => ∑ x : Fin n → Bool, AdaptiveTesting.outcomeProb p x * F x"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.expectedBest",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (a v z : Fin n → ℝ) =>\n  AdaptiveTesting.expect z fun (x : Fin n → Bool) => AdaptiveTesting.bestValue a v (AdaptiveTesting.sampled x)"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.explainedVariance",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → AdaptiveTesting.DTree n → ℝ",
+      "value": "fun {n : ℕ} (p w : Fin n → ℝ) (T : AdaptiveTesting.DTree n) =>\n  (AdaptiveTesting.expect p fun (x : Fin n → Bool) =>\n      (AdaptiveTesting.target w x - AdaptiveTesting.expect p (AdaptiveTesting.target w)) ^ 2) -\n    AdaptiveTesting.expect p fun (x : Fin n → Bool) =>\n      (AdaptiveTesting.target w x - AdaptiveTesting.prediction p w T x) ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.fractionalPolytope",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Set (Fin n → ℝ)",
+      "value": "fun {n : ℕ} (a : Fin n → ℝ) => {z : Fin n → ℝ | (∀ (i : Fin n), 0 ≤ z i ∧ z i ≤ 1) ∧ ∑ i : Fin n, a i * z i ≤ 1}"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.gain",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Fin n → ℝ",
+      "value": "fun {n : ℕ} (p w : Fin n → ℝ) (i : Fin n) => w i ^ 2 * (p i * (1 - p i))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.lpFeasible",
+      "type": "{n : ℕ} → (Fin n → ℝ) → ℕ → Set (Fin n → ℝ)",
+      "value": "fun {n : ℕ} (p : Fin n → ℝ) (S : ℕ) =>\n  {x : Fin n → ℝ |\n    (∀ (i : Fin n), 0 ≤ x i ∧ x i ≤ 1) ∧\n      ∑ i : Fin n, x i ≤ ↑S ∧ ∑ i : Fin n, AdaptiveTesting.entropy (p i) * x i ≤ AdaptiveTesting.budgetLog S}",
+      "value_typed": "fun {n : ℕ} (p : Fin n → ℝ) (S : ℕ) =>\n  {x : Fin n → ℝ |\n    (∀ (i : Fin n), 0 ≤ x i ∧ x i ≤ 1) ∧\n      ∑ i : Fin n, x i ≤ (↑S : ℝ) ∧ ∑ i : Fin n, AdaptiveTesting.entropy (p i) * x i ≤ AdaptiveTesting.budgetLog S}"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.lpValue",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (p w x : Fin n → ℝ) => ∑ i : Fin n, AdaptiveTesting.gain p w i * x i"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.opt",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℕ → ℝ",
+      "value": "fun {n : ℕ} (p w : Fin n → ℝ) (S : ℕ) =>\n  sSup (AdaptiveTesting.explainedVariance p w '' {T : AdaptiveTesting.DTree n | AdaptiveTesting.DTree.IsSplitTree S T})"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.optLP",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℕ → ℝ",
+      "value": "fun {n : ℕ} (p w : Fin n → ℝ) (S : ℕ) => sSup (AdaptiveTesting.lpValue p w '' AdaptiveTesting.lpFeasible p S)"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.outcomeProb",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (p : Fin n → ℝ) (x : Fin n → Bool) => ∏ i : Fin n, if x i = true then p i else 1 - p i"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.prediction",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → AdaptiveTesting.DTree n → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (p w : Fin n → ℝ) (T : AdaptiveTesting.DTree n) (x : Fin n → Bool) =>\n  (∑ y : Fin n → Bool,\n      if T.route y = T.route x then AdaptiveTesting.outcomeProb p y * AdaptiveTesting.target w y else 0) /\n    ∑ y : Fin n → Bool, if T.route y = T.route x then AdaptiveTesting.outcomeProb p y else 0"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.sampled",
+      "type": "{n : ℕ} → (Fin n → Bool) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (x : Fin n → Bool) => {i : Fin n | x i = true}"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.sharpConst.eq_1",
+          "statement": "AdaptiveTesting.sharpConst = (1 - Real.exp (-2)) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.sharpConst",
+      "type": "ℝ",
+      "value": "(1 - Real.exp (-2)) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.splitRatio",
+      "type": "ℕ → ℝ",
+      "value": "fun (S : ℕ) => sInf (AdaptiveTesting.splitRatios S)"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.splitRatios",
+      "type": "ℕ → Set ℝ",
+      "value": "fun (S : ℕ) =>\n  {r : ℝ |\n    ∃ (n : ℕ) (p : Fin n → ℝ) (w : Fin n → ℝ),\n      1 ≤ n ∧\n        (∀ (i : Fin n), 0 < p i ∧ p i < 1) ∧\n          0 < AdaptiveTesting.optLP p w S ∧ r = AdaptiveTesting.opt p w S / AdaptiveTesting.optLP p w S}"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.target",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (w : Fin n → ℝ) (x : Fin n → Bool) => ∑ i : Fin n, if x i = true then w i else 0"
+    },
+    {
+      "kind": "def",
+      "name": "AdaptiveTesting.testProb",
+      "type": "{n : ℕ} → (Fin n → ℝ) → PMF (AdaptiveTesting.DTree n) → Fin n → ℝ",
+      "value": "fun {n : ℕ} (p : Fin n → ℝ) (μ : PMF (AdaptiveTesting.DTree n)) (i : Fin n) =>\n  ∑' (T : AdaptiveTesting.DTree n), (μ T).toReal * AdaptiveTesting.treeTestProb p T i",
+      "value_typed": "fun {n : ℕ} (p : Fin n → ℝ) (μ : PMF (AdaptiveTesting.DTree n)) (i : Fin n) =>\n  ∑' (T : AdaptiveTesting.DTree n),\n    ((μ : AdaptiveTesting.DTree n → ENNReal) T).toReal * AdaptiveTesting.treeTestProb p T i"
+    },
+    {
+      "equations": [
+        {
+          "name": "AdaptiveTesting.treeTestProb.eq_1",
+          "statement": "∀ {n : ℕ} (p : Fin n → ℝ) (T : AdaptiveTesting.DTree n) (i : Fin n), AdaptiveTesting.treeTestProb p T i = AdaptiveTesting.expect p fun (x : Fin n → Bool) => if i ∈ T.tested x then 1 else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "AdaptiveTesting.treeTestProb",
+      "type": "{n : ℕ} → (Fin n → ℝ) → AdaptiveTesting.DTree n → Fin n → ℝ",
+      "value": "fun {n : ℕ} (p : Fin n → ℝ) (T : AdaptiveTesting.DTree n) (i : Fin n) =>\n  AdaptiveTesting.expect p fun (x : Fin n → Bool) => if i ∈ T.tested x then 1 else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "AdaptiveTesting.bestValue",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.budgetLog",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.correlationGap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.entropy",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.explainedVariance_eq_variance",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.opt",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.optLP",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.prediction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.sharpConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio_rate",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatios",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.split_testing",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AdaptiveTesting.split_testing",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AdaptiveTesting.testProb",
+      "details": [
+        "ENNReal.toReal",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "AdaptiveTesting.explainedVariance_eq_variance",
+      "statement": "∀ {n : ℕ} (p w : Fin n → ℝ), (∀ (i : Fin n), 0 < p i ∧ p i < 1) → ∀ (T : AdaptiveTesting.DTree n) (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (X : Fin n → Ω → Bool), (∀ (i : Fin n), Measurable (X i)) → ProbabilityTheory.iIndepFun X P → (∀ (i : Fin n), P.real {ω : Ω | X i ω = true} = p i) → ProbabilityTheory.variance (fun (ω : Ω) => AdaptiveTesting.target w fun (i : Fin n) => X i ω) P - ∫ (ω : Ω), ProbabilityTheory.condVar (MeasurableSpace.comap (fun (ω : Ω) => T.route fun (i : Fin n) => X i ω) ⊤) (fun (ω : Ω) => AdaptiveTesting.target w fun (i : Fin n) => X i ω) P ω ∂P = AdaptiveTesting.explainedVariance p w T",
+      "statement_sha256": "af8e61bf4918e29e472c9e738c1798dd385f3d8fc190cdd9415fd9d536bf4cda"
+    },
+    {
+      "name": "AdaptiveTesting.knapsack_testing",
+      "statement": "∀ {n : ℕ} (a p x : Fin n → ℝ), (∀ (i : Fin n), 0 < a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 < p i ∧ p i ≤ 1) → (∀ (i : Fin n), 0 ≤ x i ∧ x i ≤ 1) → ∑ i : Fin n, a i * p i * x i ≤ 1 → ∃ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree a T) ∧ ∀ (i : Fin n), AdaptiveTesting.sharpConst * x i ≤ AdaptiveTesting.testProb p μ i",
+      "statement_sha256": "cf103b93eaee80664746034669efbcb09b9e1ab2a52015def90ce14bd2c98f77"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AdaptiveTesting.knapsack_testing_sharp",
+      "statement": "∀ (b : ℝ), AdaptiveTesting.sharpConst < b → ∃ (n : ℕ) (s : ℝ) (q : ℝ), 1 ≤ n ∧ 0 < s ∧ s ≤ 1 ∧ 0 < q ∧ q ≤ 1 ∧ ↑n * s * q ≤ 1 ∧ ∀ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree (fun (x : Fin n) => s) T) → ∃ (i : Fin n), AdaptiveTesting.testProb (fun (x : Fin n) => q) μ i < b",
+      "statement_sha256": "82c458892d02050bb597a20ae0354b7cbb937a7bd4bd1d9de1f2ee3084716a65",
+      "statement_typed": "∀ (b : ℝ), AdaptiveTesting.sharpConst < b → ∃ (n : ℕ) (s : ℝ) (q : ℝ), 1 ≤ n ∧ 0 < s ∧ s ≤ 1 ∧ 0 < q ∧ q ≤ 1 ∧ (↑n : ℝ) * s * q ≤ 1 ∧ ∀ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree (fun (x : Fin n) => s) T) → ∃ (i : Fin n), AdaptiveTesting.testProb (fun (x : Fin n) => q) μ i < b"
+    },
+    {
+      "name": "AdaptiveTesting.maxima_attained",
+      "statement": "(∀ (n : ℕ) (a v : Fin n → ℝ) (R : Finset (Fin n)), IsGreatest ((fun (B : Finset (Fin n)) => ∑ i ∈ B, v i) '' {B : Finset (Fin n) | B ⊆ R ∧ ∑ i ∈ B, a i ≤ 1}) (AdaptiveTesting.bestValue a v R)) ∧ (∀ (n : ℕ) (p w : Fin n → ℝ) (S : ℕ), IsGreatest (AdaptiveTesting.explainedVariance p w '' {T : AdaptiveTesting.DTree n | AdaptiveTesting.DTree.IsSplitTree S T}) (AdaptiveTesting.opt p w S) ∧ IsGreatest (AdaptiveTesting.lpValue p w '' AdaptiveTesting.lpFeasible p S) (AdaptiveTesting.optLP p w S)) ∧ ∀ (S : ℕ), 1 ≤ S → (AdaptiveTesting.splitRatios S).Nonempty ∧ IsGLB (AdaptiveTesting.splitRatios S) (AdaptiveTesting.splitRatio S)",
+      "statement_sha256": "d62a895f1ccf006e5786a5af5ad615d0413f0e459f12e08386a83489078ad9f8"
+    },
+    {
+      "name": "AdaptiveTesting.offline_knapsack",
+      "statement": "∀ {n : ℕ} (a v z : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 ≤ v i) → z ∈ AdaptiveTesting.fractionalPolytope a → AdaptiveTesting.sharpConst * ∑ i : Fin n, v i * z i ≤ AdaptiveTesting.expectedBest a v z",
+      "statement_sha256": "4ce32f8fbee7438921ecf2904c8ff4b063c016fbb4c49eef6149411b95804229"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AdaptiveTesting.offline_knapsack_sharp",
+      "statement": "∀ (b : ℝ), AdaptiveTesting.sharpConst < b → ∃ (n : ℕ) (s : ℝ) (q : ℝ), 1 ≤ n ∧ 0 < s ∧ s ≤ 1 ∧ 0 < q ∧ q ≤ 1 ∧ ↑n * s * q ≤ 1 ∧ (AdaptiveTesting.expectedBest (fun (x : Fin n) => s) (fun (x : Fin n) => 1) fun (x : Fin n) => q) < b * (↑n * q) ∧ (AdaptiveTesting.correlationGap (fun (x : Fin n) => s) (fun (x : Fin n) => 1) fun (x : Fin n) => q) < b",
+      "statement_sha256": "d734c6925145af78732d825182079e0827bde3b523e1a2d9e0f6133caafaae89",
+      "statement_typed": "∀ (b : ℝ), AdaptiveTesting.sharpConst < b → ∃ (n : ℕ) (s : ℝ) (q : ℝ), 1 ≤ n ∧ 0 < s ∧ s ≤ 1 ∧ 0 < q ∧ q ≤ 1 ∧ (↑n : ℝ) * s * q ≤ 1 ∧ (AdaptiveTesting.expectedBest (fun (x : Fin n) => s) (fun (x : Fin n) => 1) fun (x : Fin n) => q) < b * ((↑n : ℝ) * q) ∧ (AdaptiveTesting.correlationGap (fun (x : Fin n) => s) (fun (x : Fin n) => 1) fun (x : Fin n) => q) < b"
+    },
+    {
+      "name": "AdaptiveTesting.sergeev_conjecture",
+      "statement": "∀ {n : ℕ} (a v z : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 < v i) → z ∈ AdaptiveTesting.fractionalPolytope a → AdaptiveTesting.sharpConst ≤ AdaptiveTesting.correlationGap a v z",
+      "statement_sha256": "2e5666cb541debd666666d18e5e025aa2e655aaf61c9622869f55e141415d978"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → ∀ (a p x : Fin n → ℝ), (∀ (i : Fin n), 0 < a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 < p i ∧ p i ≤ 1) → (∀ (i : Fin n), 0 ≤ x i ∧ x i ≤ 1) → ∑ i : Fin n, a i * p i * x i ≤ 1 → ∃ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree a T) ∧ ∀ (i : Fin n), AdaptiveTesting.sharpConst * x i ≤ AdaptiveTesting.testProb p μ i) ∧ (∀ (n : ℕ), 1 ≤ n → ∀ (a v z : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 ≤ v i) → z ∈ AdaptiveTesting.fractionalPolytope a → AdaptiveTesting.sharpConst * ∑ i : Fin n, v i * z i ≤ AdaptiveTesting.expectedBest a v z ∧ ((∀ (i : Fin n), 0 < v i) → AdaptiveTesting.sharpConst ≤ AdaptiveTesting.correlationGap a v z)) ∧ (∀ (b : ℝ), AdaptiveTesting.sharpConst < b → ∃ (n : ℕ) (s : ℝ) (q : ℝ), 1 ≤ n ∧ 0 < s ∧ s ≤ 1 ∧ 0 < q ∧ q ≤ 1 ∧ ↑n * s * q ≤ 1 ∧ (∀ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree (fun (x : Fin n) => s) T) → ∃ (i : Fin n), AdaptiveTesting.testProb (fun (x : Fin n) => q) μ i < b) ∧ (AdaptiveTesting.expectedBest (fun (x : Fin n) => s) (fun (x : Fin n) => 1) fun (x : Fin n) => q) < b * (↑n * q)) ∧ ∃ (S₀ : ℕ), 2 ≤ S₀ ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (S : ℕ), S₀ ≤ S → (∀ (n : ℕ), 1 ≤ n → ∀ (p x : Fin n → ℝ), (∀ (i : Fin n), 0 < p i ∧ p i < 1) → x ∈ AdaptiveTesting.lpFeasible p S → ∃ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsSplitTree S T) ∧ ∀ (i : Fin n), x i * (1 - 32 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) * (AdaptiveTesting.sharpConst - 2 / AdaptiveTesting.budgetLog S ^ 2) ≤ AdaptiveTesting.testProb p μ i ∧ x i * (AdaptiveTesting.sharpConst - 16 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) ≤ x i * (1 - 32 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) * (AdaptiveTesting.sharpConst - 2 / AdaptiveTesting.budgetLog S ^ 2)) ∧ |AdaptiveTesting.splitRatio S - AdaptiveTesting.sharpConst| ≤ C * Real.logb 2 (Real.logb 2 ↑S) / Real.logb 2 ↑S",
+      "statement_sha256": "50f2f6b09c83eaefc2e6909eb9b502aabe2e65ce84c65c3f347c8428ec338023",
+      "statement_typed": "(∀ (n : ℕ), 1 ≤ n → ∀ (a p x : Fin n → ℝ), (∀ (i : Fin n), 0 < a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 < p i ∧ p i ≤ 1) → (∀ (i : Fin n), 0 ≤ x i ∧ x i ≤ 1) → ∑ i : Fin n, a i * p i * x i ≤ 1 → ∃ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree a T) ∧ ∀ (i : Fin n), AdaptiveTesting.sharpConst * x i ≤ AdaptiveTesting.testProb p μ i) ∧ (∀ (n : ℕ), 1 ≤ n → ∀ (a v z : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1) → (∀ (i : Fin n), 0 ≤ v i) → z ∈ AdaptiveTesting.fractionalPolytope a → AdaptiveTesting.sharpConst * ∑ i : Fin n, v i * z i ≤ AdaptiveTesting.expectedBest a v z ∧ ((∀ (i : Fin n), 0 < v i) → AdaptiveTesting.sharpConst ≤ AdaptiveTesting.correlationGap a v z)) ∧ (∀ (b : ℝ), AdaptiveTesting.sharpConst < b → ∃ (n : ℕ) (s : ℝ) (q : ℝ), 1 ≤ n ∧ 0 < s ∧ s ≤ 1 ∧ 0 < q ∧ q ≤ 1 ∧ (↑n : ℝ) * s * q ≤ 1 ∧ (∀ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsKnapsackTree (fun (x : Fin n) => s) T) → ∃ (i : Fin n), AdaptiveTesting.testProb (fun (x : Fin n) => q) μ i < b) ∧ (AdaptiveTesting.expectedBest (fun (x : Fin n) => s) (fun (x : Fin n) => 1) fun (x : Fin n) => q) < b * ((↑n : ℝ) * q)) ∧ ∃ (S₀ : ℕ), 2 ≤ S₀ ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (S : ℕ), S₀ ≤ S → (∀ (n : ℕ), 1 ≤ n → ∀ (p x : Fin n → ℝ), (∀ (i : Fin n), 0 < p i ∧ p i < 1) → x ∈ AdaptiveTesting.lpFeasible p S → ∃ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsSplitTree S T) ∧ ∀ (i : Fin n), x i * (1 - 32 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) * (AdaptiveTesting.sharpConst - 2 / AdaptiveTesting.budgetLog S ^ 2) ≤ AdaptiveTesting.testProb p μ i ∧ x i * (AdaptiveTesting.sharpConst - 16 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) ≤ x i * (1 - 32 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) * (AdaptiveTesting.sharpConst - 2 / AdaptiveTesting.budgetLog S ^ 2)) ∧ |AdaptiveTesting.splitRatio S - AdaptiveTesting.sharpConst| ≤ C * Real.logb 2 (Real.logb 2 (↑S : ℝ)) / Real.logb 2 (↑S : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AdaptiveTesting.splitRatio_rate",
+      "statement": "∃ (S₀ : ℕ), 2 ≤ S₀ ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (S : ℕ), S₀ ≤ S → |AdaptiveTesting.splitRatio S - AdaptiveTesting.sharpConst| ≤ C * Real.logb 2 (Real.logb 2 ↑S) / Real.logb 2 ↑S",
+      "statement_sha256": "0597a111b5730e75ca1f65edfe287b5e985ceb468623cd730c7c4201760e1afc",
+      "statement_typed": "∃ (S₀ : ℕ), 2 ≤ S₀ ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (S : ℕ), S₀ ≤ S → |AdaptiveTesting.splitRatio S - AdaptiveTesting.sharpConst| ≤ C * Real.logb 2 (Real.logb 2 (↑S : ℝ)) / Real.logb 2 (↑S : ℝ)"
+    },
+    {
+      "name": "AdaptiveTesting.split_testing",
+      "statement": "∃ (S₀ : ℕ), 1 ≤ S₀ ∧ ∀ (S : ℕ), S₀ ≤ S → ∀ (n : ℕ) (p x : Fin n → ℝ), (∀ (i : Fin n), 0 < p i ∧ p i < 1) → x ∈ AdaptiveTesting.lpFeasible p S → ∃ (μ : PMF (AdaptiveTesting.DTree n)), (∀ T ∈ μ.support, AdaptiveTesting.DTree.IsSplitTree S T) ∧ ∀ (i : Fin n), x i * (1 - 32 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) * (AdaptiveTesting.sharpConst - 2 / AdaptiveTesting.budgetLog S ^ 2) ≤ AdaptiveTesting.testProb p μ i ∧ x i * (AdaptiveTesting.sharpConst - 16 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) ≤ x i * (1 - 32 * Real.logb 2 (AdaptiveTesting.budgetLog S) / AdaptiveTesting.budgetLog S) * (AdaptiveTesting.sharpConst - 2 / AdaptiveTesting.budgetLog S ^ 2)",
+      "statement_sha256": "27b42068f34216d6f6ddf1d7fa7a7ed816d34ac33de0f175a13842399c70da87"
+    },
+    {
+      "name": "AdaptiveTesting.testProb_eq_probability",
+      "statement": "∀ {n : ℕ} (p : Fin n → ℝ) (μ : PMF (AdaptiveTesting.DTree n)) (i : Fin n) (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (X : Fin n → Ω → Bool) (R : Ω → AdaptiveTesting.DTree n), (∀ (j : Fin n), Measurable (X j)) → ProbabilityTheory.iIndepFun X P → (∀ (j : Fin n), P.real {ω : Ω | X j ω = true} = p j) → (∀ (T : AdaptiveTesting.DTree n), MeasurableSet {ω : Ω | R ω = T}) → (∀ (T : AdaptiveTesting.DTree n), P {ω : Ω | R ω = T} = μ T) → (∀ (T : AdaptiveTesting.DTree n) (x : Fin n → Bool), P {ω : Ω | R ω = T ∧ ∀ (j : Fin n), X j ω = x j} = P {ω : Ω | R ω = T} * P {ω : Ω | ∀ (j : Fin n), X j ω = x j}) → P.real {ω : Ω | i ∈ (R ω).tested fun (j : Fin n) => X j ω} = AdaptiveTesting.testProb p μ i",
+      "statement_sha256": "a88d7f9bb5d5a02753026c33f4004af69a1c960fe9e08868354d1bd06bad05e6",
+      "statement_typed": "∀ {n : ℕ} (p : Fin n → ℝ) (μ : PMF (AdaptiveTesting.DTree n)) (i : Fin n) (Ω : Type u) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (X : Fin n → Ω → Bool) (R : Ω → AdaptiveTesting.DTree n), (∀ (j : Fin n), Measurable (X j)) → ProbabilityTheory.iIndepFun X P → (∀ (j : Fin n), P.real {ω : Ω | X j ω = true} = p j) → (∀ (T : AdaptiveTesting.DTree n), MeasurableSet {ω : Ω | R ω = T}) → (∀ (T : AdaptiveTesting.DTree n), (P : Set Ω → ENNReal) {ω : Ω | R ω = T} = (μ : AdaptiveTesting.DTree n → ENNReal) T) → (∀ (T : AdaptiveTesting.DTree n) (x : Fin n → Bool), (P : Set Ω → ENNReal) {ω : Ω | R ω = T ∧ ∀ (j : Fin n), X j ω = x j} = (P : Set Ω → ENNReal) {ω : Ω | R ω = T} * (P : Set Ω → ENNReal) {ω : Ω | ∀ (j : Fin n), X j ω = x j}) → P.real {ω : Ω | i ∈ (R ω).tested fun (j : Fin n) => X j ω} = AdaptiveTesting.testProb p μ i"
+    }
+  ]
+}

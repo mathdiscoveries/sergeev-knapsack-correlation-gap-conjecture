@@ -1,0 +1,711 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Blocks.lean",
+      "source_sha256": "0555efd36731ce7def546ff533f3c7c37ca8605868200ee6e11978f97403366d",
+      "source_lines": 340,
+      "reader_sha256": "0555efd36731ce7def546ff533f3c7c37ca8605868200ee6e11978f97403366d",
+      "reader_lines": 340,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4f4a1a5d24f23d936430153c85cc95687982c812ffc07587dbbc06bb40e793a2",
+      "dossier_code_sha256": "bcdad1bfb7f38da9ae1d82d7bef100a074bed78ecedf9c7ef4e9a0bff476a1c9",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Certificate.lean",
+      "source_sha256": "a3c9e1163ba43dccefd437b3cd838fab7cabe72029d9eb35abe9061b6713a0a8",
+      "source_lines": 187,
+      "reader_sha256": "a3c9e1163ba43dccefd437b3cd838fab7cabe72029d9eb35abe9061b6713a0a8",
+      "reader_lines": 187,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ade8a705379fff0214028299d6309db9638ee8ffab9733ae2213787f78c09b4e",
+      "dossier_code_sha256": "367428713c487833a575ab709da306478a460921813440bb247e1bfef99dd50c",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Chain.lean",
+      "source_sha256": "551db523568ef0c26ffdb709545b00addb1fbab5421ab967409814cc06b5873e",
+      "source_lines": 350,
+      "reader_sha256": "551db523568ef0c26ffdb709545b00addb1fbab5421ab967409814cc06b5873e",
+      "reader_lines": 350,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ceed45224114bf2407d3e2e03cbba1fc45ff05d739d39f32656e47710a1ca8a0",
+      "dossier_code_sha256": "b12d37f0461401d914b474afd90c9625e35d781969725019cf2b579bd5aace00",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Counting.lean",
+      "source_sha256": "ceaf34f99378248341fb29000e70a80fb3a744ff034fcadb5b8a14786099885c",
+      "source_lines": 342,
+      "reader_sha256": "ceaf34f99378248341fb29000e70a80fb3a744ff034fcadb5b8a14786099885c",
+      "reader_lines": 342,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2eff9ea32ff5213e8b682183f434b1e9bf849849f31d517a47ccb63584598adc",
+      "dossier_code_sha256": "2742555fc0b0469746e49757d9134c13d82f8c94c48a68e771b33217c7f07423",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "mod_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "mod_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Focal.lean",
+      "source_sha256": "f3cccf3eef7a2329d4b306e0376b4cba56ed79092be5bf16e9fac56122deae03",
+      "source_lines": 355,
+      "reader_sha256": "f3cccf3eef7a2329d4b306e0376b4cba56ed79092be5bf16e9fac56122deae03",
+      "reader_lines": 355,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "36a1739ae5015a01708565c73be58edf657d59d601465c41ec91df57ca7c1967",
+      "dossier_code_sha256": "5019ee8362813037a7ccfc7701d395350b0b6c95f3cd710bef0d2a3c8efcbeb2",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Knapsack.lean",
+      "source_sha256": "fd98d60ea8ff8a51ff18249816abca50eb70abb663795c980eb7cc2542a37bec",
+      "source_lines": 171,
+      "reader_sha256": "fd98d60ea8ff8a51ff18249816abca50eb70abb663795c980eb7cc2542a37bec",
+      "reader_lines": 171,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3aa334cdd4a4f438059dd1f7d8b1d3dc288ef2ce4d70cb9853ef2768449bc9ba",
+      "dossier_code_sha256": "1a447c7ae423eba0721bdc271e9a0d4e19f0a7fa22ae2818f437e7993f23ac5a",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Thinning.lean",
+      "source_sha256": "a058b5731f32d9e2b856b6840819f87b092505ae4a825f7bd1ea15672377be50",
+      "source_lines": 207,
+      "reader_sha256": "a058b5731f32d9e2b856b6840819f87b092505ae4a825f7bd1ea15672377be50",
+      "reader_lines": 207,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1dbd70728ba627b5406f5074ed7f4a2df3d0e39e12a7797b187f8524b70dff33",
+      "dossier_code_sha256": "6109d205e11d9cec81a7eb698ac0c328ff950da85273c926ad18cb153d8dbcd2",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/fidelity-packet-record.json",
+      "source_sha256": "aacdec6ce54662d50fd82339fbca21ee3815f2253c11d1ff6fd5ed12fa0954e8",
+      "source_lines": 185,
+      "reader_sha256": "a0f213d2a66dcfd69b606ecdd8c02707dd2de5d6c5dd61228b263f0279620c33",
+      "reader_lines": 180,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/fidelity.json",
+      "source_sha256": "8b86b1d5a91a492fd9a4ba6718f57faaf7015b5437e20012a3cebabec24bb87d",
+      "source_lines": 684,
+      "reader_sha256": "886a448e61e51febb6ee632fc00b9b5ce5929f6c0ca36baef9a61a46f45ed5f3",
+      "reader_lines": 667,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/receipt.json",
+      "source_sha256": "cd5d2792ca00e68c27b65e7284eaf67a2343efc4ba2af2b1f478f24715fa7bff",
+      "source_lines": 5650,
+      "reader_sha256": "3358a2e2e6854e85af343d1f9539aab2ffe7132e1344b4e696bd04d64548e46d",
+      "reader_lines": 5136,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "cb4d0ff6d4187bfe22f273c7fd0235cea36b7a5fb82b7f739ac87425fa587b40",
+      "source_lines": 10,
+      "reader_sha256": "40ec3aea52cb498df0879dd020ce381bba6c438ffa17c7e5ee51d4cb68c17126",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "0d81037a076f3012f03b488c5445268bb9212620c282e769cc63e161c3e385ca",
+      "source_lines": 134,
+      "reader_sha256": "39a577f5e4bcd8e4e87519dd8431dac47e34a51d4fa550c3f3cd015339a8aa34",
+      "reader_lines": 136,
+      "summary": "reader prose normalized; reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "fe88c0dbd15587adb189575bacc6de5e6e90ae4fb3c43643d8d11835c5920e42",
+      "source_lines": 334,
+      "reader_sha256": "151e83690f7bc89144f11133f738a1e6af04f0e2bb2bf443e57e1371c933ef56",
+      "reader_lines": 334,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "33fcbb6b129a62e233918aaa0e7f0f90359894e6a6fec7af58b8c23c3609d991",
+      "source_lines": 83,
+      "reader_sha256": "db12bfda1aee4acf4031f738f7333474f7f8c60cc0211aba559e9ac7ee82d24d",
+      "reader_lines": 84,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    }
+  ]
+}

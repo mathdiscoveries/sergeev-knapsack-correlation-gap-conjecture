@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sergeev’s knapsack correlation gap conjecture"
+  description: "Let c = (1-e^-2)/2. (1) Independent items i have success probabilities p_i and sizes a_i, both in (0,1]. Starting from capacity 1, a test needs free capacity a_i and uses it on success. For x in [0,1]^n with sum a_i p_i x_i <= 1, one random adaptive tree tests each i with probability at least c x_i. (2) For sizes in [0,1], values v >= 0 and z in the fractional knapsack polytope, the expected best feasible value of a random set containing each i independently with probability z_i is at least c v.z. For positive v this is Sergeev's Conjecture 4.2. In both, c is best possible. (3) For all p_i in (0,1) and large S, random trees with at most S splits give nearly the same guarantee for an entropy linear program. The worst ratio c_S of their largest explained variance to a positive optimum satisfies |c_S-c| = O(log log S/log S). This Lean 4 package proves all of this without extra hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sergeev-knapsack-correlation-gap-conjecture"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.DS", "math.PR", "cs.LG"]
+  msc2020: ["68W25", "90C27", "60C05", "68T05"]
+
+sources:
+  - title: "Sergeev’s knapsack correlation gap conjecture"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25853752"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25853752"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion page with the written statement and proof. The 11 compared theorems formalize its three assertions and the meaning of the definitions. The Lean proof takes another route in several steps, which sources/lean-proof.md lists. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sergeev-knapsack-correlation-gap-conjecture."
+  - title: "On contention resolution for the hypergraph matching, knapsack, and k-column sparse packing problems"
+    authors:
+      - "Ivan Sergeev"
+    id: "https://arxiv.org/abs/2404.00041"
+    type: paper
+    location: "https://arxiv.org/pdf/2404.00041v1, Conjecture 4.2, Theorem 4.1 and Example 4.1"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Conjecture 4.2 (p. 24) states the lower bound (1-e^-2)/2 for the correlation gap of the fractional knapsack for all item sizes. sergeev_conjecture proves it. Theorem 4.1 is the case where all sizes lie in one interval (1/(k+1), 1/k], which offline_knapsack contains and proves in another way. Example 4.1 with k = 1 has many equal items of size just above 1/2. offline_knapsack_sharp and knapsack_testing_sharp adapt this family. Sergeev proves the bound for sizes above 1/2 and gives the larger factor 4/9 for sizes at most 1/2."
+  - title: "Tight Guarantees for Multi-unit Prophet Inequalities and Online Stochastic Knapsack"
+    authors:
+      - "Jiashuo Jiang"
+      - "Will Ma"
+      - "Jiawei Zhang"
+    id: "https://arxiv.org/abs/2107.02058"
+    type: paper
+    location: "https://arxiv.org/pdf/2107.02058v4, Proposition 3"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Proposition 3 shows that no online algorithm for a single knapsack with unit density has a guarantee better than (1-e^-2)/2 against its linear program. Its proof uses equal items of size just above 1/2, of which at most one can be served. knapsack_testing_sharp adapts this argument to adaptive testing."
+  - title: "Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program"
+    authors:
+      - "Tyler B. Hughes"
+    id: "mathdisc:entropy-budget-lp-integrality-and-mass-first-tre-prove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/sergeev-knapsack-correlation-gap-conjecture"
+    relationship: adapts
+    author_endorsement: participated
+    note: "An earlier result of ours, which has no public address yet. The id names it, and the location is the page of the present result. It has the same split trees and the same entropy linear program, and proves that c_S tends to (1-e^-2)/2, without a rate, and c_S >= (1-e^-2)/(3-e^-2) for every S >= 1. splitRatio_rate gives a rate for this limit. Its upper bound adapts the instance with equal items of that work."
+  - title: "Tight Approximation Bounds for Maximum Multi-Coverage"
+    authors:
+      - "Siddharth Barman"
+      - "Omar Fawzi"
+      - "Suprovat Ghoshal"
+      - "Emirhan Gürpınar"
+    id: "https://arxiv.org/abs/1905.00640"
+    type: paper
+    location: "https://arxiv.org/pdf/1905.00640v2, Lemma 2.6"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Lemma 2.6 bounds the weighted number of the first l successes, in the order of decreasing weight, by 1 - l^l e^(-l)/l! times the value of a linear program. Game.one_success and Game.two_successes adapt this result for l = 1 and l = 2 only. By their own induction they bound the value of a testing game, with a further term for the value of what follows. Their factors depend on a general bound for the sum of the success probabilities. If this bound is l, they are the factors of Lemma 2.6."
+  - title: "The Information Complexity of Decision Trees"
+    authors:
+      - "Avantika Agarwal"
+      - "Shalev Ben-David"
+      - "Eric Blais"
+    id: "https://arxiv.org/abs/2609.12164"
+    type: paper
+    location: "https://arxiv.org/pdf/2609.12164, Proposition 2.15"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Proposition 2.15 states that the information cost of a deterministic decision tree equals the expected surprisal of its leaves. The written proof derives this for independent bits and bounds the sum of h(p_i) times the testing probabilities by the logarithm of the number of leaves. treeValue_entropy_le proves the same bound by induction over the tree, without the identity."
+  - title: "Rooted Trees with Probabilities Revisited"
+    authors:
+      - "Georg Böcherer"
+    id: "https://arxiv.org/abs/1302.0753"
+    type: paper
+    location: "https://arxiv.org/pdf/1302.0753, Proposition 3"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Proposition 3 states that the entropy of the leaf of a rooted tree with probabilities is the sum over the branching nodes of the probability of the node times the entropy of its branching. The written proof uses this for independent bits. treeValue_entropy_le proves the resulting bound by induction over the tree, without the identity."
+  - title: "Submodular Function Maximization via the Multilinear Relaxation and Contention Resolution Schemes"
+    authors:
+      - "Chandra Chekuri"
+      - "Jan Vondrák"
+      - "Rico Zenklusen"
+    id: "https://arxiv.org/abs/1105.4593"
+    type: paper
+    location: "https://arxiv.org/abs/1105.4593"
+    relationship: background
+    author_endorsement: n/a
+    note: "Relates contention resolution schemes to the correlation gap. For matroids it gives the balance 1-(1-1/n)^n, and for a knapsack with arbitrary sizes a monotone (b, 1-2b)-balanced scheme for every b in (0, 1/2). For knapsack constraints it also gives (1-eps, 1-eps)-balanced schemes for a residual instance, after a bounded number of elements is fixed and the remaining large ones are removed."
+  - title: "Random Order Contention Resolution Schemes"
+    authors:
+      - "Marek Adamczyk"
+      - "Michał Włodarczyk"
+    id: "https://arxiv.org/abs/1804.02584"
+    type: paper
+    location: "https://arxiv.org/abs/1804.02584"
+    relationship: background
+    author_endorsement: n/a
+    note: "Gives a random-order scheme with balance 1/3 for a knapsack with item sizes at most 1/2."
+  - title: "Optimal Online Contention Resolution Schemes via Ex-Ante Prophet Inequalities"
+    authors:
+      - "Euiwoong Lee"
+      - "Sahil Singla"
+    id: "https://arxiv.org/abs/1806.09251"
+    type: paper
+    location: "https://arxiv.org/abs/1806.09251"
+    relationship: background
+    author_endorsement: n/a
+    note: "Gives online schemes with balance 1/2 for matroids. This covers knapsacks whose items all have the size 1/k."
+  - title: "A Better-Than-3 Approximation Algorithm for Demand Matching via Knapsack Intersection LP and Contention Resolution"
+    authors:
+      - "Michel X. Goemans"
+      - "Yuchong Pan"
+    id: "https://arxiv.org/abs/2609.17932"
+    type: paper
+    location: "https://arxiv.org/abs/2609.17932"
+    relationship: background
+    author_endorsement: n/a
+    note: "For every q in [0,1] it gives a scheme with balance 1/(1+q) for the points of q times the convex hull of the feasible subsets. For the full hull, where q = 1, the balance is 1/2. The fractional knapsack polytope of the present theorems contains this hull and can be strictly larger."
+  - title: "Forward-backward Contention Resolution Schemes for Fair Rationing"
+    authors:
+      - "Will Ma"
+      - "Calum MacRury"
+      - "Cliff Stein"
+    id: "https://arxiv.org/abs/2502.09521"
+    type: paper
+    location: "https://arxiv.org/abs/2502.09521"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studies schemes that see the items in a known order or in its reverse. For knapsack constraints the balance is 1/3."
+  - title: "Mechanism Design via the Interim Relaxation"
+    authors:
+      - "Kshipra Bhawalkar"
+      - "Marios Mertzanidis"
+      - "Divyarthi Mohan"
+      - "Alexandros Psomas"
+    id: "https://arxiv.org/abs/2407.12699"
+    type: paper
+    location: "https://arxiv.org/abs/2407.12699"
+    relationship: background
+    author_endorsement: n/a
+    note: "Gives two-level online schemes with selectability 1/10 for knapsack constraints and 1/9 for multi-choice knapsack constraints."
+  - title: "A Stochastic Probing Problem with Applications"
+    authors:
+      - "Anupam Gupta"
+      - "Viswanath Nagarajan"
+    id: "https://arxiv.org/abs/1302.5913"
+    type: paper
+    location: "https://arxiv.org/abs/1302.5913"
+    relationship: background
+    author_endorsement: n/a
+    note: "Approximates the total reward of adaptive probing under constraints on the probed and on the chosen items. For the weighted problem it takes a (b, c_out)-balanced scheme for the constraint on the probed items and a monotone ordered (b, c_in)-balanced scheme for the constraint on the chosen items. Its rounding of a feasible point x of a linear program then chooses each item e with probability at least b(c_out+c_in-1)x_e. This factor depends on the two schemes. knapsack_testing instead bounds the probability of a test, with the sharp factor (1-e^-2)/2, for a knapsack in which each test needs free capacity in advance."
+  - title: "Size-stochastic Knapsack Online Contention Resolution Schemes"
+    authors:
+      - "Toru Yoshinaga"
+      - "Yasushi Kawase"
+    id: "https://arxiv.org/abs/2305.08622"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Online schemes for a knapsack with random sizes. The abstract gives the acceptance probability 1/3 under a hard capacity constraint. Only the abstract was read."
+  - title: "Dynamic Contention Resolution Schemes"
+    authors:
+      - "Moran Feldman"
+      - "Gregory Kehne"
+      - "Roie Levin"
+      - "Sherry Sarkar"
+    id: "https://arxiv.org/abs/2609.21993"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Schemes that change few choices when the active set changes. The abstract gives a constant balance for knapsack constraints, without a value. Only the abstract was read."
+  - title: "Multi-Capacity Online Assortment Optimization with Consecutive Stays under Markov Chain Choice"
+    authors:
+      - "Hongbin Zhang"
+      - "Yanzhi Li"
+      - "Woonghee Tim Huh"
+    id: "https://arxiv.org/abs/2610.27661"
+    type: paper
+    location: "https://arxiv.org/abs/2610.27661"
+    relationship: background
+    author_endorsement: n/a
+    note: "Online assortment optimization with guarantees against a linear program. It cites the work of Sergeev as background."
+  - title: "Approximating the Stochastic Knapsack Problem: The Benefit of Adaptivity"
+    authors:
+      - "Brian C. Dean"
+      - "Michel X. Goemans"
+      - "Jan Vondrák"
+    id: "https://doi.org/10.1287/moor.1080.0330"
+    type: paper
+    location: "https://doi.org/10.1287/moor.1080.0330"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares adaptive and nonadaptive policies for a knapsack whose items have random sizes that are seen only after an item is placed. It bounds the total value, and an item may be placed whenever some capacity is left. A preliminary version appeared at FOCS 2004, doi 10.1109/FOCS.2004.15."
+  - title: "Stochastic Knapsack: Semi-Adaptivity Gaps and Improved Approximation"
+    authors:
+      - "Zohar Barak"
+      - "Inbal Talgam-Cohen"
+    id: "https://arxiv.org/abs/2602.24042"
+    type: paper
+    location: "https://arxiv.org/abs/2602.24042"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares the total value of policies for the stochastic knapsack with few adaptive queries and with full adaptivity."
+  - title: "Discrete Stochastic Submodular Maximization: Adaptive vs. Non-Adaptive vs. Offline"
+    authors:
+      - "Lisa Hellerstein"
+      - "Devorah Kletenik"
+      - "Patrick Lin"
+    id: "https://arxiv.org/abs/1504.02146"
+    type: paper
+    location: "https://arxiv.org/abs/1504.02146"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares adaptive, nonadaptive and offline choices under a cardinality constraint, with a factor that depends on the smallest probability of an outcome."
+  - title: "Approximation Algorithms for Stochastic Boolean Function Evaluation and Stochastic Submodular Set Cover"
+    authors:
+      - "Amol Deshpande"
+      - "Lisa Hellerstein"
+      - "Devorah Kletenik"
+    id: "https://arxiv.org/abs/1303.0726"
+    type: paper
+    location: "https://arxiv.org/abs/1303.0726"
+    relationship: background
+    author_endorsement: n/a
+    note: "Approximates the least expected cost of evaluating a linear threshold function of independent bits."
+  - title: "Precise Asymptotic Analysis of the Tunstall Code"
+    authors:
+      - "Michael Drmota"
+      - "Yuriy Reznik"
+      - "Serap A. Savari"
+      - "Wojciech Szpankowski"
+    id: "https://doi.org/10.1109/ISIT.2006.261984"
+    type: paper
+    location: "ISIT 2006, 2334–2337, abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studies parsing trees for a source with independent symbols, grown at a leaf of highest probability. Only the abstract was read."
+  - title: "Efficient Implementation of the Generalized Tunstall Code Generation Algorithm"
+    authors:
+      - "Michael B. Baer"
+    id: "https://arxiv.org/abs/0809.0949"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Gives fast algorithms for Tunstall codes, also for sources whose symbols are not identically distributed. Only the abstract was read."
+
+related_formalizations:
+  - title: "Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program"
+    id: "mathdisc:entropy-budget-lp-integrality-and-mass-first-tre-prove"
+    relationship: adapts
+    note: "Lean 4 package by the same author, Apache 2.0. Basic.lean, Setting.lean and Kappa.lean and parts of Counting.lean, Information.lean and Rate.lean adapt its proofs on decision trees, entropy and the upper bound for c_S. Two web searches on December 31, 2026 found no other formalization of these results. The queries were \"Lean 4 formalization correlation gap fractional knapsack contention resolution scheme\" and \"formal verification Lean OR Isabelle OR Coq stochastic knapsack adaptive decision tree proof correlation gap (1-e^{-2})/2 Sergeev\". Their results are not archived in this package, and the search table in sources/litsearch.md does not list them."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "AdaptiveDecisionTreesProveSergeevSharpKnapsack"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Verify.lean"
+  sanity_file: "AdaptiveDecisionTreesProveSergeevSharpKnapsack/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 11
+  exact_claims: 12
+  total_claims: 12
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+status:
+  scope: "All 11 statements in Challenge.lean are proved, without external hypotheses. The exact computations for small trees in Section 7 of sources/proof.md are not formalized. The proof does not use them."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the proved statements."
+      prompting_notes: "An AI system wrote the Lean statements and proofs and prepared this package."
+  notes: "AI systems handled the mathematical discovery, the written proof and the Lean 4 formalization. The models that found the result and wrote the written proof are not recorded in this package. The mechanical checking is done by the Lean 4 kernel through lake build, and Verify.lean reports the axioms of the proved theorems. The human author built and operated the workflow and oversees release decisions."
+
+fidelity:
+  divergences: "Items are numbered from 0. Probabilities and expectations for the bits are finite sums over all outcomes. testProb_eq_probability and explainedVariance_eq_variance show that they agree with probability theory. The capacity rule holds on every path of a tree, also on paths of probability zero. The separate theorems on testing and on the offline knapsack also allow n = 0. The constants S_0 and C are not given explicitly in the statements."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "AdaptiveTesting"
+  theorems:
+    - name: "sharp_testing_offline_and_split_rate"
+      informal: "For n >= 1 and the hypotheses of the separate theorems: one distribution on knapsack trees tests every i with probability at least c x_i. The expected best value is at least c v.z, and the correlation gap is at least c for positive values. For every b > c one instance rules out b in both models. For S >= S_0 one distribution on S-split trees tests every i with probability at least x_i (1 - 32 log2 L/L)(c - 2/L^2) >= x_i (c - 16 log2 L/L), and |c_S - c| <= C log2 log2 S / log2 S."
+    - name: "knapsack_testing"
+      informal: "For a, p in (0,1]^n and x in [0,1]^n with sum a_i p_i x_i <= 1, one distribution on the trees of the knapsack model tests every item i with probability at least c x_i."
+    - name: "knapsack_testing_sharp"
+      informal: "For every b > c there are n >= 1, a common size s and a common mean q in (0,1] with n s q <= 1 such that every distribution on the trees of the knapsack model tests some item with probability less than b."
+    - name: "offline_knapsack"
+      informal: "For a in [0,1]^n, v >= 0 and z in [0,1]^n with a.z <= 1, the expected largest value of a feasible subset of the random set R is at least c v.z."
+    - name: "offline_knapsack_sharp"
+      informal: "For every b > c there are n >= 1, a common size s and a common inclusion probability q in (0,1] with n s q <= 1 such that for unit values the expected largest value is less than b n q, and the correlation gap is less than b."
+    - name: "sergeev_conjecture"
+      informal: "For a in [0,1]^n, positive values v and every point z of the fractional knapsack polytope, the correlation gap at z is at least c."
+    - name: "split_testing"
+      informal: "There is an S_0 such that for all S >= S_0, all n, all p in (0,1)^n and all feasible x of the entropy linear program, one distribution on S-split trees tests every i with probability at least x_i (1 - 32 log2 L/L)(c - 2/L^2), which is at least x_i (c - 16 log2 L/L), where L = log2(S+1)."
+    - name: "splitRatio_rate"
+      informal: "There are constants C > 0 and S_0 >= 2 with |c_S - c| <= C log2 log2 S / log2 S for all S >= S_0."
+    - name: "maxima_attained"
+      informal: "The largest value of a feasible subset, the largest explained variance of an S-split tree and the optimum of the entropy linear program are attained. For S >= 1 the set of ratios is nonempty and c_S is its greatest lower bound."
+    - name: "testProb_eq_probability"
+      informal: "For independent bits with means p_i and a random tree with the distribution mu that is independent of the vector of the bits, on any probability space, testProb p mu i is the probability that the tree tests item i."
+    - name: "explainedVariance_eq_variance"
+      informal: "For p in (0,1)^n, real weights w, a tree T and measurable independent bits with means p_i on any probability space, explainedVariance p w T is Var f - E[Var(f | leaf)] for f = sum w_i X_i."

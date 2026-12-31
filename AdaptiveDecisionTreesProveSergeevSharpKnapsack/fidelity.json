@@ -1,0 +1,667 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "d76ca41329a5d2f9b4cfef4d89b607da71acf353a0cd12bac5daf7dd03beaa39",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 427,
+    "compared_theorems": 11,
+    "supporting": 416,
+    "note": "axiom_reports counts the standalone queries, not all declarations. Verify.lean lists AdaptiveTesting.sharp_testing_offline_and_split_rate explicitly. Helpers in its proof need not have separate queries. The field is_main marks nine claims, C1 to C9. They cite eight distinct theorems, because C1 and C9 both cite AdaptiveTesting.sharp_testing_offline_and_split_rate. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "\"A distribution of adaptive trees tests each i with probability >= c x_i simultaneously,\nc = (1-exp(-2))/2. No larger constant works uniformly, even with identical sizes, identical success probabilities and\nx_i = 1 for all i.\" \"The expected maximum value of a feasible subset of R is >= c v.z. The same constant is sharp even\nwith unit values and identical positive sizes and inclusion probabilities. In particular the correlation gap is at\nleast c at every fractional point for strictly positive values, as conjectured in Sergeev's Conjecture 4.2.\" And\nfor every S >= S_0, \"for some absolute integer S_0\", every n, every bias vector and every feasible entropy LP vector x: \"A\ndistribution on S-split trees simultaneously tests each i with probability >= x_i(1-32 log2 L/L)(c-2/L^2) >=\nx_i(c-16 log2 L/L). In particular, as S tends to infinity through the integers, |c_S-(1-exp(-2))/2| =\nO(log log S/log S).\". [Theorem context: For n >= 1 and the hypotheses of the separate theorems: one distribution on knapsack trees tests every i with probability at least c x_i. The expected best value is at least c v.z, and the correlation gap is at least c for positive values. For every b > c one instance rules out b in both models. For S >= S_0 one distribution on S-split trees tests every i with probability at least x_i (1 - 32 log2 L/L)(c - 2/L^2) >= x_i (c - 16 log2 L/L), and |c_S - c| <= C log2 log2 S / log2 S.]",
+      "lean_theorem": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "lean_statement_sha256": "50f2f6b09c83eaefc2e6909eb9b502aabe2e65ce84c65c3f347c8428ec338023",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "In AdaptiveTesting.sharp_testing_offline_and_split_rate, with n ≥ 1, the first two conjuncts give simultaneous testing, the value inequality and its positive-value ratio consequence. Each b above the constant has one feasible uniform counterexample for both models. The last conjunct places a common threshold and positive rate constant before S and the instances, retaining both split inequalities."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "For a, p in (0,1]^n and x in [0,1]^n with sum a_i p_i x_i <= 1, one distribution on the trees of the knapsack model tests every item i with probability at least c x_i.",
+      "lean_theorem": "AdaptiveTesting.knapsack_testing",
+      "lean_statement_sha256": "cf103b93eaee80664746034669efbcb09b9e1ab2a52015def90ce14bd2c98f77",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.knapsack_testing, the size and mean intervals include one, the target box includes zero, and the product load can equal one. One mass function supported on trees that fit on every path precedes the quantifier over items. The extension to n = 0 loses no instance.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.knapsack_testing_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "\"No larger universal constant is possible, even with all sizes equal, all\nsuccess probabilities equal and every x_i = 1.\"",
+      "lean_theorem": "AdaptiveTesting.knapsack_testing_sharp",
+      "lean_statement_sha256": "82c458892d02050bb597a20ae0354b7cbb937a7bd4bd1d9de1f2ee3084716a65",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.knapsack_testing_sharp, for each larger b the uniform size and mean are chosen before the distribution. The load n s q ≤ 1 is the all-ones target constraint. Every legal distribution misses b strictly on some index, which can depend on the distribution.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.knapsack_testing_sharp_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "For a in [0,1]^n, v >= 0 and z in [0,1]^n with a.z <= 1, the expected largest value of a feasible subset of the random set R is at least c v.z.",
+      "lean_theorem": "AdaptiveTesting.offline_knapsack",
+      "lean_statement_sha256": "4ce32f8fbee7438921ecf2904c8ff4b063c016fbb4c49eef6149411b95804229",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.offline_knapsack, the full fractional polytope, zero sizes, zero values and zero inclusion probabilities are allowed. AdaptiveTesting.expectedBest averages the feasible maximum with independent inclusion weights. There is no division by the fractional value.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.offline_knapsack_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "\"The constant is best possible even with unit values, a common positive size and\na common positive inclusion probability.\"",
+      "lean_theorem": "AdaptiveTesting.offline_knapsack_sharp",
+      "lean_statement_sha256": "d734c6925145af78732d825182079e0827bde3b523e1a2d9e0f6133caafaae89",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.offline_knapsack_sharp, each b above the constant admits a common positive size and common positive inclusion probability with n s q ≤ 1. With unit values the benchmark is n q > 0. Both the strict expected-value failure and the strict ratio failure are explicit.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.offline_knapsack_sharp_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "\"For any instance I=(a,v) (with items of arbitrary size) and any point x in P(a), we\nhave CG(a,v,x) >= (1-e^{-2})/2.\" In the source the sizes lie in `[0,1]` and the values are positive.",
+      "lean_theorem": "AdaptiveTesting.sergeev_conjecture",
+      "lean_statement_sha256": "2e5666cb541debd666666d18e5e025aa2e655aaf61c9622869f55e141415d978",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.sergeev_conjecture, the full size interval [0,1], strict positivity of values and every feasible point are retained. AdaptiveTesting.correlationGap takes the specified value one at zero denominator. The conjecture is proved from AdaptiveTesting.offline_knapsack without assuming a result of Sergeev.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.sergeev_conjecture_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "\"There is an absolute integer S_0 >= 1 such that for every S >= S_0, every n,p as above and every\nx in P_S(p), one distribution on S-split trees satisfies simultaneously Pr(i tested) >= x_i(1 - 32 log2 L/L)(c - 2/L^2)\n>= x_i(c - 16 log2 L/L)\" for all `i`, where `p` lies in `(0,1)^n`.",
+      "lean_theorem": "AdaptiveTesting.split_testing",
+      "lean_statement_sha256": "27b42068f34216d6f6ddf1d7fa7a7ed816d34ac33de0f175a13842399c70da87",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "In AdaptiveTesting.split_testing, the absolute natural threshold precedes S, n, p and x. The feasible set enforces both budgets. For each point a single distribution supported on trees with at most S total splits satisfies both comparisons for every item, with the factors 32, 2 and 16 unchanged."
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": true,
+      "informal_statement": "\"As S tends to infinity through integers, |c_S - c| = O(log2 log2 S / log2 S) with an absolute\nimplicit constant and threshold.\"",
+      "lean_theorem": "AdaptiveTesting.splitRatio_rate",
+      "lean_statement_sha256": "0597a111b5730e75ca1f65edfe287b5e985ceb468623cd730c7c4201760e1afc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "In AdaptiveTesting.splitRatio_rate, the inequality bounds absolute error for every integer S above one common threshold of at least two. The positive multiplier is independent of S. AdaptiveTesting.splitRatios ranges over all stated dimensions, interior biases and real weights with positive program optimum."
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": true,
+      "informal_statement": "\"Sergeev's Conjecture 4.2 holds with sharp constant (1-exp(-2))/2 at every fractional knapsack\npoint, via a simultaneous guarantee for adaptive testing.\". [Theorem context: For n >= 1 and the hypotheses of the separate theorems: one distribution on knapsack trees tests every i with probability at least c x_i. The expected best value is at least c v.z, and the correlation gap is at least c for positive values. For every b > c one instance rules out b in both models. For S >= S_0 one distribution on S-split trees tests every i with probability at least x_i (1 - 32 log2 L/L)(c - 2/L^2) >= x_i (c - 16 log2 L/L), and |c_S - c| <= C log2 log2 S / log2 S.]",
+      "lean_theorem": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "lean_statement_sha256": "50f2f6b09c83eaefc2e6909eb9b502aabe2e65ce84c65c3f347c8428ec338023",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "In AdaptiveTesting.sharp_testing_offline_and_split_rate, the first conjunct supplies the simultaneous guarantee, the second gives the conjecture and the third gives sharpness since n q is positive. The testing and offline bounds share AdaptiveTesting.exists_knapsack_tree. The offline proof specializes its prices directly, so the connection is through the shared testing argument without an invocation of the final mixture theorem."
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "The largest value of a feasible subset, the largest explained variance of an S-split tree and the optimum of the entropy linear program are attained. For S >= 1 the set of ratios is nonempty and c_S is its greatest lower bound.",
+      "lean_theorem": "AdaptiveTesting.maxima_attained",
+      "lean_statement_sha256": "d62a895f1ccf006e5786a5af5ad615d0413f0e459f12e08386a83489078ad9f8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "In AdaptiveTesting.maxima_attained, the three greatest-element assertions include membership as well as upper bounds, even for arbitrary real parameters. For each S ≥ 1 the ratio set is nonempty with the stated greatest lower bound. Attainment of this infimum is not asserted."
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "\"A distribution draws such a tree independently of the bits. Testing probabilities\ninclude both random sources.\"",
+      "lean_theorem": "AdaptiveTesting.testProb_eq_probability",
+      "lean_statement_sha256": "a88d7f9bb5d5a02753026c33f4004af69a1c960fe9e08868354d1bd06bad05e6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.testProb_eq_probability, on any probability space the bit laws and mutual independence give the product weights. Factorization of each tree atom against each full bit vector gives independence of the two random sources. Summing their disjoint testing events yields AdaptiveTesting.testProb for the supplied law.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.testProb_eq_probability_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "\"Leaves predict conditional means. For a deterministic tree T with reached leaf J_T, its\nexplained variance is E(T) = Var(f) - E[Var(f | J_T)].\"",
+      "lean_theorem": "AdaptiveTesting.explainedVariance_eq_variance",
+      "lean_statement_sha256": "af8e61bf4918e29e472c9e738c1798dd385f3d8fc190cdd9415fd9d536bf4cda",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In AdaptiveTesting.explainedVariance_eq_variance, for any fixed tree and real weights, with independent measurable bits of interior means, the conditioning sigma algebra is generated by the reached route. AdaptiveTesting.prediction_ae_eq identifies the conditional mean, and the equality subtracts the integral of conditional variance from the variance of the weighted sum.",
+      "nonvacuous_witness": "AdaptiveTesting.Sanity.explainedVariance_eq_variance_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "AdaptiveTesting.DTree.Fits",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.DTree.Fits subtracts a real size from real residual capacity on the success branch. The comparison is made before branching, and no natural subtraction occurs."
+    },
+    {
+      "declaration": "AdaptiveTesting.bestValue",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.bestValue takes a supremum over a finite image containing the value of the empty subset. AdaptiveTesting.bestValue_isGreatest proves attainment for all inputs."
+    },
+    {
+      "declaration": "AdaptiveTesting.budgetLog",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.budgetLog uses base two and the real argument S + 1 ≥ 1. Its value at S = 0 is zero, with no division by that value here."
+    },
+    {
+      "declaration": "AdaptiveTesting.correlationGap",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.correlationGap returns one at dot product zero. Its division branch has a nonzero real denominator, positive on the model domain by nonnegativity of the summands."
+    },
+    {
+      "declaration": "AdaptiveTesting.entropy",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.entropy uses total base-two logarithms. Interior means give positive arguments in the split guarantees. AdaptiveTesting.maxima_attained treats arbitrary real coefficients algebraically, including the endpoint convention log₂ 0 = 0."
+    },
+    {
+      "declaration": "AdaptiveTesting.explainedVariance",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.explainedVariance subtracts real squared-error averages. The centered differences also take place in the reals, without truncation."
+    },
+    {
+      "declaration": "AdaptiveTesting.explainedVariance_eq_variance",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.explainedVariance_eq_variance has measurable finite-range target and predictor on a probability space. AdaptiveTesting.integrable_vec covers the squared errors. AdaptiveTesting.prediction_ae_eq and AdaptiveTesting.variance_sub identify the conditional integral with their expectation."
+    },
+    {
+      "declaration": "AdaptiveTesting.gain",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.gain forms the real complement of p i. It can be negative for unrestricted parameters, with no natural truncation."
+    },
+    {
+      "declaration": "AdaptiveTesting.opt",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.opt has a feasible leaf and a finite family at bounded split count. AdaptiveTesting.opt_isGreatest proves the supremum belongs to the image even for unrestricted real coefficients."
+    },
+    {
+      "declaration": "AdaptiveTesting.optLP",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.optLP optimizes a continuous linear functional over a closed subset of a compact box containing the zero vector. AdaptiveTesting.optLP_isGreatest proves attainment."
+    },
+    {
+      "declaration": "AdaptiveTesting.outcomeProb",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.outcomeProb uses real subtraction for every false-bit factor 1 − p i. The definition does not clip out-of-range inputs."
+    },
+    {
+      "declaration": "AdaptiveTesting.prediction",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.prediction uses total real division, returning zero at zero route mass. With interior means, x itself contributes positive mass and the other terms are nonnegative. AdaptiveTesting.maxima_attained allows arbitrary parameters for algebraic attainment."
+    },
+    {
+      "declaration": "AdaptiveTesting.sharpConst",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.sharpConst divides by the nonzero real number two."
+    },
+    {
+      "declaration": "AdaptiveTesting.sharpConst",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.sharpConst subtracts a real exponential from real one. The negative exponent and the difference both use real arithmetic."
+    },
+    {
+      "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.sharp_testing_offline_and_split_rate has S ≥ 2 in the asymptotic clause. L = log₂(S + 1), L² and log₂ S are all strictly positive divisors."
+    },
+    {
+      "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.sharp_testing_offline_and_split_rate takes nested base-two logs with positive inner arguments and positive inner log values since S ≥ 2. An outer logarithm may equal zero at the boundary."
+    },
+    {
+      "declaration": "AdaptiveTesting.sharp_testing_offline_and_split_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.sharp_testing_offline_and_split_rate forms the losses and the difference inside the absolute value over the reals. The budget is converted to a real before logarithms."
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.splitRatio has a nonempty ratio set bounded below by zero for S ≥ 1 by AdaptiveTesting.splitRatios_nonempty and AdaptiveTesting.splitRatios_nonneg. For S = 0 the program forces x = 0, so the empty infimum defaults to zero outside the ratio claim."
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio_rate",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.splitRatio_rate requires S ≥ 2, hence log₂ S ≥ 1 before division."
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio_rate",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.splitRatio_rate takes log₂ of S and then of a number at least one. The outer value at S = 2 is legitimately zero."
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatio_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.splitRatio_rate takes an absolute value of a signed real difference. Subtraction preserves error on either side."
+    },
+    {
+      "declaration": "AdaptiveTesting.splitRatios",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.splitRatios explicitly requires a strictly positive program optimum in the same existential witness that supplies the denominator."
+    },
+    {
+      "declaration": "AdaptiveTesting.split_testing",
+      "kind": "division_operator",
+      "justification": "AdaptiveTesting.split_testing has S ≥ 1, hence L ≥ 1, so both L and L² are nonzero."
+    },
+    {
+      "declaration": "AdaptiveTesting.split_testing",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.split_testing uses log₂ L with L = log₂(S + 1) ≥ 1. The logarithm at L = 1 is defined. The eventual threshold need not be one."
+    },
+    {
+      "declaration": "AdaptiveTesting.split_testing",
+      "kind": "nat_truncating_sub",
+      "justification": "AdaptiveTesting.split_testing subtracts each loss in real arithmetic. There is no clipping even when a factor would be negative at a small budget."
+    },
+    {
+      "declaration": "AdaptiveTesting.testProb",
+      "kind": "junk_value_api",
+      "justification": "AdaptiveTesting.testProb converts PMF masses bounded by one to real numbers. On the probability domain AdaptiveTesting.treeTestProb_nonneg and AdaptiveTesting.treeTestProb_le_one give domination by the summable masses. Even at arbitrary fixed real p, the sum of absolute bit-vector weights is a finite uniform bound over trees."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "AdaptiveTesting.DTree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, “Complexity measures and decision tree complexity: a survey”, Theoretical Computer Science 288 (2002), 21–43, binary query model. The stopping and branching rules appear in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree is the inductive type of finite trees on n indices. A leaf stops. A node carries one index and two subtrees in true, false order. The type permits repeated labels."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.splits",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, “Complexity measures and decision tree complexity: a survey”, Theoretical Computer Science 288 (2002), 21–43, binary query model. The internal-node budget appears in part 3 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.splits assigns zero to a leaf and adds one to the sum of both subtree counts at a node."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.paths",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in the adaptive tree definitions, encoding the paths described in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.paths gives a leaf one empty path. It concatenates the two lists of child paths and prefixes the current index to each path, preserving multiplicities."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.Distinct",
+      "discipline": "stat-ml",
+      "canonical_reference": "Buhrman and de Wolf, “Complexity measures and decision tree complexity: a survey”, Theoretical Computer Science 288 (2002), 21–43, binary query model. The no-repeat rule is stated in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.Distinct requires every list in AdaptiveTesting.DTree.paths to have no duplicates. An index can occur on separate branches."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.tested",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in the adaptive tree definitions for the traversal in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.tested lists queried indices in order for the supplied bit vector. At a node it prepends the current index and follows the child selected by its bit."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.route",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in the adaptive tree definitions as the representation of the reached leaf in part 3 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.route records the Boolean answers in order along the chosen branches, returning the empty list at a leaf."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.Fits",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 1 of the theorem statement, in the rule for remaining capacity.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.Fits accepts a leaf for any real capacity r. At index i it requires a i ≤ r and checks both children, with r − a i on true and r on false. It imposes no separate bounds on a or r."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.IsKnapsackTree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 1 of the theorem statement together with the path rule in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.IsKnapsackTree conjoins AdaptiveTesting.DTree.Distinct with AdaptiveTesting.DTree.Fits at initial capacity one. It adds no node budget or size bounds."
+    },
+    {
+      "decl": "AdaptiveTesting.DTree.IsSplitTree",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.DTree.IsSplitTree requires AdaptiveTesting.DTree.splits to be at most S and AdaptiveTesting.DTree.Distinct to hold. There is no capacity test."
+    },
+    {
+      "decl": "AdaptiveTesting.outcomeProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, chapters 2–3 on independence and Bernoulli variables. The bit model appears in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.outcomeProb multiplies p i on true coordinates and 1 − p i on false coordinates. The real vector p is unrestricted. The empty product equals one."
+    },
+    {
+      "decl": "AdaptiveTesting.expect",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, chapter 4 on expectation. The independent-bit definitions expand the expectations in part 2 of the theorem statement and part 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.expect sums the product of AdaptiveTesting.outcomeProb and the real function value over all Boolean vectors. No condition on p enters the sum."
+    },
+    {
+      "decl": "AdaptiveTesting.treeTestProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "O’Donnell, Saks, Schramm and Servedio, “Every decision tree has an influential variable”, FOCS 2005, definition of the query probabilities δᵢ. The fixed-tree testing event is given in the proof, §6, Lemma 10.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.treeTestProb applies AdaptiveTesting.expect to the indicator that the queried index belongs to AdaptiveTesting.DTree.tested. Membership counts once even if the list has repetitions. There is no range check on p."
+    },
+    {
+      "decl": "AdaptiveTesting.testProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "O’Donnell, Saks, Schramm and Servedio, “Every decision tree has an influential variable”, FOCS 2005, definition of the query probabilities δᵢ. The independent draw and both sources of randomness are specified in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.testProb sums the real mass of each tree times AdaptiveTesting.treeTestProb over all trees. The law is a probability mass function. Neither the support nor the real input vector p has a further constraint."
+    },
+    {
+      "decl": "AdaptiveTesting.sharpConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Ivan Sergeev, “On contention resolution for the hypergraph matching, knapsack, and k-column sparse packing problems”, arXiv:2404.00041v1, Conjecture 4.2, p. 24. The constant is fixed in the opening of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.sharpConst is the real number (1 − exp(−2))/2."
+    },
+    {
+      "decl": "AdaptiveTesting.sampled",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in the offline knapsack definitions to encode the set R in part 2 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.sampled filters the finite set of all indices by the predicate that the supplied bit equals true."
+    },
+    {
+      "decl": "AdaptiveTesting.bestValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Ivan Sergeev, “On contention resolution for the hypergraph matching, knapsack, and k-column sparse packing problems”, arXiv:2404.00041v1, §4.1, knapsack objective. The feasible subset maximum V(R) appears in part 2 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.bestValue takes the supremum of the sums of v over subsets of R whose sum of a is at most one. The empty subset qualifies for every pair of real vectors a and v."
+    },
+    {
+      "decl": "AdaptiveTesting.expectedBest",
+      "discipline": "stat-ml",
+      "canonical_reference": "Ivan Sergeev, “On contention resolution for the hypergraph matching, knapsack, and k-column sparse packing problems”, arXiv:2404.00041v1, §§1.3 and 4.1, independent sampling for the knapsack objective. The expectation appears in part 2 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.expectedBest uses AdaptiveTesting.expect with vector z to evaluate AdaptiveTesting.bestValue on AdaptiveTesting.sampled for each bit vector. It assumes no bounds on a, v or z."
+    },
+    {
+      "decl": "AdaptiveTesting.fractionalPolytope",
+      "discipline": "stat-ml",
+      "canonical_reference": "Ivan Sergeev, “On contention resolution for the hypergraph matching, knapsack, and k-column sparse packing problems”, arXiv:2404.00041v1, §4.1, fractional knapsack polytope. The set P(a) is displayed in part 2 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.fractionalPolytope consists of vectors z with every coordinate in [0,1] and dot product with a at most one. The coefficients a are arbitrary reals."
+    },
+    {
+      "decl": "AdaptiveTesting.correlationGap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Ivan Sergeev, “On contention resolution for the hypergraph matching, knapsack, and k-column sparse packing problems”, arXiv:2404.00041v1, Definition 2.1, the displayed extension in the proof of Lemma 2.3 and §4.1. See part 2 of the theorem statement and the proof, §5, for the zero-denominator convention.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.correlationGap returns one when the dot product of v and z is zero. Otherwise it divides AdaptiveTesting.expectedBest by that dot product, even for a negative denominator. It imposes no feasibility or sign assumptions."
+    },
+    {
+      "decl": "AdaptiveTesting.entropy",
+      "discipline": "stat-ml",
+      "canonical_reference": "Shannon, “A Mathematical Theory of Communication”, Bell System Technical Journal 27 (1948), Part I, §6. The binary specialization h appears in part 3 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.entropy evaluates −t log₂ t − (1 − t) log₂(1 − t) for any real t using Lean’s total logarithm. This gives zero at both endpoints of [0,1]."
+    },
+    {
+      "decl": "AdaptiveTesting.budgetLog",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement as the entropy budget L. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.budgetLog takes the base-two logarithm of the real cast of the natural S plus one. It allows S = 0 and then returns zero."
+    },
+    {
+      "decl": "AdaptiveTesting.target",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement as the additive response f. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.target sums w i for true coordinates of the supplied Boolean vector and zero for false coordinates, with real weights of either sign."
+    },
+    {
+      "decl": "AdaptiveTesting.prediction",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, chapter 9 on conditional expectation. The leaf prediction rule appears in part 3 of the theorem statement.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.prediction divides the sum of AdaptiveTesting.target weighted by AdaptiveTesting.outcomeProb over vectors with the same AdaptiveTesting.DTree.route as x by their total weight. There is no constraint on p. Division by zero returns zero."
+    },
+    {
+      "decl": "AdaptiveTesting.explainedVariance",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, chapter 9 on conditional variance and the law of total variance. See part 3 of the theorem statement and the proof, §6, Lemma 10.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.explainedVariance takes the mean squared deviation of AdaptiveTesting.target from its AdaptiveTesting.expect and subtracts the mean squared error of AdaptiveTesting.prediction. It imposes no range condition on p or structural condition on the tree."
+    },
+    {
+      "decl": "AdaptiveTesting.opt",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement in the numerator of the worst ratio. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.opt takes the supremum of AdaptiveTesting.explainedVariance over trees satisfying AdaptiveTesting.DTree.IsSplitTree for S, with arbitrary real vectors p and w."
+    },
+    {
+      "decl": "AdaptiveTesting.gain",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, chapter 4 on variance and scaling of Bernoulli variables. The coefficient appears in part 3 of the theorem statement and the proof, §6, equation (12).",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.gain forms w i squared times p i times (1 − p i). Neither real vector is restricted, so the expression can be negative."
+    },
+    {
+      "decl": "AdaptiveTesting.lpFeasible",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement in the definition of the entropy linear program. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.lpFeasible requires x in the unit box, sum of x at most S, and sum of x i times AdaptiveTesting.entropy of p i at most AdaptiveTesting.budgetLog of S. It assumes no bounds on p."
+    },
+    {
+      "decl": "AdaptiveTesting.lpValue",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement as the objective of the entropy linear program. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.lpValue sums AdaptiveTesting.gain at i times x i over the indices. This function does not require feasibility of x or a range for p."
+    },
+    {
+      "decl": "AdaptiveTesting.optLP",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement as the optimum of the entropy linear program. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.optLP takes the supremum of the image of AdaptiveTesting.lpFeasible under AdaptiveTesting.lpValue at the supplied p, w and S. No sign condition is imposed on the resulting value."
+    },
+    {
+      "decl": "AdaptiveTesting.splitRatios",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement as the set defining the worst ratio. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.splitRatios collects AdaptiveTesting.opt divided by AdaptiveTesting.optLP for n ≥ 1, each p i strictly between zero and one, and real weights with strictly positive AdaptiveTesting.optLP. The parameter S is any natural number."
+    },
+    {
+      "decl": "AdaptiveTesting.splitRatio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in part 3 of the theorem statement as the infimum defining c_S. The authors’ earlier “Constant-factor size-limited decision trees for additive Bernoulli models via an entropy-budget linear program” uses the same split model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "AdaptiveTesting.splitRatio takes the real infimum of AdaptiveTesting.splitRatios at any natural S. The real infimum of an empty set is zero. The definition asserts no attainment."
+    }
+  ],
+  "shipped_source_files": 34
+}
