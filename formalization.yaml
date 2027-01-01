@@ -32,7 +32,7 @@ sources:
     location: "https://arxiv.org/pdf/2404.00041v1, Conjecture 4.2, Theorem 4.1 and Example 4.1"
     relationship: adapts
     author_endorsement: n/a
-    note: "Conjecture 4.2 (p. 24) states the lower bound (1-e^-2)/2 for the correlation gap of the fractional knapsack for all item sizes. sergeev_conjecture proves it. Theorem 4.1 (p. 20) proves the same bound (1-e^-2)/2, for every k, when all sizes lie in one interval (1/(k+1), 1/k]. offline_knapsack contains this case and proves it in another way. Example 4.1 with k = 1 has many equal items of size just above 1/2. offline_knapsack_sharp and knapsack_testing_sharp adapt this family. Sergeev proves the bound for sizes above 1/2 and gives the larger factor 4/9 for sizes at most 1/2."
+    note: "Conjecture 4.2 (p. 24) states the lower bound (1-e^-2)/2 for the correlation gap of the fractional knapsack for all item sizes. sergeev_conjecture proves it. Theorem 4.1 (p. 20) proves the uniform lower bound (1-e^-2)/2, the same for every k, when all sizes lie in one interval (1/(k+1), 1/k]. The value F(k, k+1), which depends on k, is the limit of the correlation gap in Example 4.1 (p. 20). As a lower bound it is derived there only from Conjecture 4.1 (p. 24). offline_knapsack extends the uniform guarantee of Theorem 4.1 to arbitrary sizes, by another proof, and says nothing about F(k, k+1). Example 4.1 with k = 1 has many equal items of size just above 1/2. offline_knapsack_sharp and knapsack_testing_sharp adapt this family. Sergeev proves the bound for sizes above 1/2 and gives the larger factor 4/9 for sizes at most 1/2."
   - title: "Tight Guarantees for Multi-unit Prophet Inequalities and Online Stochastic Knapsack"
     authors:
       - "Jiashuo Jiang"
