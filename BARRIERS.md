@@ -1,6 +1,6 @@
 # Formalization status
 
-**Proved: 11 of the 11 theorems in `Challenge.lean`. Remaining barriers: 0. External hypotheses: 0.**
+**Proved in the library: all 11 theorems stated in `Challenge.lean`. Remaining barriers: 0. External hypotheses: 0.**
 
 | Theorem | State | Module |
 |---|---|---|
@@ -17,8 +17,10 @@
 | `explainedVariance_eq_variance` | proved, without extra hypotheses | `Setting` |
 
 `AdaptiveDecisionTreesProveSergeevSharpKnapsack/Verify.lean` prints the axioms of each declaration explicitly listed in that
-file, including these 11 theorems, other library declarations and the tests in `Sanity.lean`. They use only `propext`,
-`Classical.choice` and `Quot.sound`. The package uses no `native_decide`.
+file: the 11 proved library theorems that correspond to the statements in `Challenge.lean`, other library declarations
+and the tests in `Sanity.lean`. It does not query the declarations in `Challenge.lean` itself, whose proofs are `sorry`
+placeholders. The queried declarations use only `propext`, `Classical.choice` and `Quot.sound`. The package uses no
+`native_decide`.
 
 ## What is not formalized
 

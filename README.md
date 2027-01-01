@@ -75,7 +75,7 @@ part of the proof and are not formalized.
 * `AdaptiveDecisionTreesProveSergeevSharpKnapsack/Sanity.lean`: tests of the definitions, and values that satisfy the
   hypotheses of the theorems.
 * `AdaptiveDecisionTreesProveSergeevSharpKnapsack/Verify.lean`: prints the axioms of each declaration explicitly listed in
-  that file, among them the 11 theorems.
+  that file, among them the 11 proved library theorems that correspond to the statements in `Challenge.lean`.
 * `sources/`: the statement, the written proof with its program, the search log, the claims, and an account of how the
   Lean proof differs from the written one.
 
