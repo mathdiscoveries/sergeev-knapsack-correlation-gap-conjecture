@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "detail": "The least unsuperseded endpoint exceeds one.",
+      "name": "cover",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "cells": {
+      "auxiliary": false,
+      "key": "cells",
+      "note": "Terminal cells on the closed triangle",
+      "ratio": null,
+      "raw": "878",
+      "tex": "878",
+      "word": "eight hundred seventy-eight"
+    },
+    "least": {
+      "auxiliary": false,
+      "key": "least",
+      "note": "Least scaled endpoint bound",
+      "ratio": null,
+      "raw": "1000129606140155770654534",
+      "tex": "1000129606140155770654534",
+      "word": null
+    }
+  }
+}
