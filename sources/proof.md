@@ -225,9 +225,9 @@ bounds are \(g,h,0\) with \(g\ge h\ge0\), since (1) is nondecreasing
 in capacity. In fact increasing \(r>a\) reduces the numerator of the
 fraction subtracted in (1) and increases its denominator.
 
-Relax to all laws on \(\{0,1,2\}\), including those the block cannot attain. At a fixed mean \(t\) of \(N\),
-their pairs of mean and expected bound form the slice at \(t\) of the convex hull of
-\((0,g),(1,h),(2,0)\). Its minimum is the chord \(g(1-t/2)\) when
+Fix \(t=\mathbb E N\) and minimize the expected bound over all laws on \(\{0,1,2\}\) of mean \(t\). Since these include the block's law,
+the minimum is a lower bound for the block's expected bound. The three probabilities are precisely the convex weights, so the pairs of mean and expected bound
+for these laws fill the slice at \(t\) of the convex hull of \((0,g),(1,h),(2,0)\). The minimum height is the chord \(g(1-t/2)\) when
 \(h\ge g/2\), and the two segments through \((1,h)\) otherwise.
 Both descriptions give a nonincreasing function, so the minimum at
 \(d\) is a lower bound, equal to \(V\). This proves (2).

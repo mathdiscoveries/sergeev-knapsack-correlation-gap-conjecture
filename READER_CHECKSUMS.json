@@ -669,7 +669,7 @@
     },
     {
       "path": "AdaptiveDecisionTreesProveSergeevSharpKnapsack/receipt.json",
-      "source_sha256": "cd5d2792ca00e68c27b65e7284eaf67a2343efc4ba2af2b1f478f24715fa7bff",
+      "source_sha256": "887793c7919f487dcf77a226178e9560c6383c27cc18767f919ea2d81292f072",
       "source_lines": 5650,
       "reader_sha256": "3358a2e2e6854e85af343d1f9539aab2ffe7132e1344b4e696bd04d64548e46d",
       "reader_lines": 5136,
